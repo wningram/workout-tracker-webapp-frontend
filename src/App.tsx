@@ -1,15 +1,25 @@
 import { useState } from 'react'
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
+
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import heroImg from './assets/hero.png'
 import './App.css'
+import WorkoutPlanComponent from './WorkoutPlanComponent'
+import HomePageComponent from './HomePageComponent'
 
 function App() {
   const [count, setCount] = useState(0)
 
   return (
     <>
-      <section id="center">
+      <BrowserRouter>
+        <Routes>
+          <Route path='/' element={<HomePageComponent />} />
+          <Route path='/create-plan' element={<WorkoutPlanComponent />} />
+        </Routes>
+      </BrowserRouter>
+      {/* <section id="center">
         <div className="hero">
           <img src={heroImg} className="base" width="170" height="179" alt="" />
           <img src={reactLogo} className="framework" alt="React logo" />
@@ -115,6 +125,7 @@ function App() {
 
       <div className="ticks"></div>
       <section id="spacer"></section>
+    </> */}
     </>
   )
 }

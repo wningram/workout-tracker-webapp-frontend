@@ -1,6 +1,13 @@
 
+import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import type { SubmitHandler } from 'react-hook-form';
+
+import axios from 'axios';
+
+import api from './shared/api';
+import MessageBoxComponent from './shared/MessageBoxComponent';
 
 interface WorkoutPlanFormData {
   planName: string;
@@ -25,21 +32,61 @@ function WorkoutPlanComponent() {
     }
   });
 
+  const navigate = useNavigate()
+
+  const [showMessage, setShowMessage] = useState(false);
+  const [dialogMessage, setDialogMessage] = useState<string>('');
+  const [completed, setCompleted] = useState<boolean>(false);
+  const [isWorking, setIsWorking] = useState<boolean>(false);
+
   const onSubmit: SubmitHandler<WorkoutPlanFormData> = (data) => {
     console.log('Form submitted:', data);
     alert('Workout Plan Created:\n' + JSON.stringify(data, null, 2));
+    setIsWorking(true);
+
+    api.post('/plan/create', data).then(
+      (resp) => {
+        if (resp.status === axios.HttpStatusCode.Ok) {
+          setDialogMessage('Plan created.');
+          setCompleted(true);
+        } else {
+          setDialogMessage('Plan creation status unknown.');
+        }
+        setShowMessage(true);
+      }
+    ).catch((reason) => {
+      setDialogMessage(`Form submitted unsuccessfully:\n\n${reason}`);
+      setShowMessage(true);
+    }).finally(() => {
+      setIsWorking(false);
+    });
+  };
+
+  const dialogSubmitCallback = () => {
+    setShowMessage(false);
+
+    // If plan was created, navigate back to last page
+    if (completed) {
+      navigate(-1);
+    }
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 to-blue-50 py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-2xl mx-auto bg-white rounded-lg shadow-lg p-8">
-        <h1 className="text-3xl font-bold text-gray-900 mb-2">Create Workout Plan</h1>
-        <p className="text-gray-600 mb-8">Fill out the form below to create a new workout plan</p>
+    <div className="relative min-h-screen py-12 px-4 sm:px-6 lg:px-8">
+      {
+        (isWorking || showMessage) && (<div className='bg-black/60 cursor-wait absolute inset-0 min-h-screen w-full'></div>)
+      }
+      {
+        showMessage ? <MessageBoxComponent message={dialogMessage} onOkCallback={dialogSubmitCallback} /> : null
+      }
+      <div className="surface max-w-2xl mx-auto rounded-lg shadow-lg p-8">
+        <h1 className="text-3xl font-bold mb-2">Create Workout Plan</h1>
+        <p className="mb-8">Fill out the form below to create a new workout plan</p>
 
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-6 flex-1">
           {/* Plan Name - Text Input */}
           <div>
-            <label htmlFor="planName" className="block text-sm font-medium text-gray-700 mb-2">
+            <label htmlFor="planName" className="block text-sm font-medium mb-2">
               Plan Name
             </label>
             <input
@@ -59,7 +106,7 @@ function WorkoutPlanComponent() {
 
           {/* Description - Textarea */}
           <div>
-            <label htmlFor="description" className="block text-sm font-medium text-gray-700 mb-2">
+            <label htmlFor="description" className="block text-sm font-medium mb-2">
               Description
             </label>
             <textarea
@@ -80,7 +127,7 @@ function WorkoutPlanComponent() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Duration in Weeks - Number Input */}
             <div>
-              <label htmlFor="durationWeeks" className="block text-sm font-medium text-gray-700 mb-2">
+              <label htmlFor="durationWeeks" className="block text-sm font-medium mb-2">
                 Duration (Weeks)
               </label>
               <input
@@ -102,7 +149,7 @@ function WorkoutPlanComponent() {
 
             {/* Start Date - Date Input */}
             <div>
-              <label htmlFor="startDate" className="block text-sm font-medium text-gray-700 mb-2">
+              <label htmlFor="startDate" className="block text-sm font-medium mb-2">
                 Start Date
               </label>
               <input
@@ -122,7 +169,7 @@ function WorkoutPlanComponent() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Difficulty Level - Dropdown */}
             <div>
-              <label htmlFor="difficultyLevel" className="block text-sm font-medium text-gray-700 mb-2">
+              <label htmlFor="difficultyLevel" className="block text-sm font-medium mb-2">
                 Difficulty Level
               </label>
               <select
@@ -143,7 +190,7 @@ function WorkoutPlanComponent() {
 
             {/* Hours Per Week - Duration Input */}
             <div>
-              <label htmlFor="hoursPerWeek" className="block text-sm font-medium text-gray-700 mb-2">
+              <label htmlFor="hoursPerWeek" className="block text-sm font-medium mb-2">
                 Hours Per Week
               </label>
               <input
@@ -167,7 +214,7 @@ function WorkoutPlanComponent() {
 
           {/* Training Focus - Radio Buttons */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-3">
+            <label className="block text-sm font-medium mb-3">
               Training Focus
             </label>
             <div className="space-y-2">
@@ -186,7 +233,7 @@ function WorkoutPlanComponent() {
                     })}
                     className="w-4 h-4 text-purple-600 border-gray-300 focus:ring-2 focus:ring-purple-500 cursor-pointer"
                   />
-                  <span className="ml-3 text-gray-700">{option.label}</span>
+                  <span className="ml-3 ">{option.label}</span>
                 </label>
               ))}
             </div>
@@ -199,14 +246,14 @@ function WorkoutPlanComponent() {
           <div className="flex gap-4 pt-6 border-t border-gray-200">
             <button
               type="submit"
-              className="flex-1 bg-purple-600 hover:bg-purple-700 text-white font-medium py-2 px-4 rounded-md transition duration-200"
+              className="flex-1 text-white font-medium py-2 px-4 rounded-md transition duration-200"
             >
               Create Plan
             </button>
             <button
               type="button"
               onClick={() => reset()}
-              className="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-800 font-medium py-2 px-4 rounded-md transition duration-200"
+              className="flex-1 bg-gray-400 hover:bg-gray-500 text-gray-800 font-medium py-2 px-4 rounded-md transition duration-200"
             >
               Reset
             </button>
