@@ -10,10 +10,6 @@ const NavBarComponent = () => {
 
     const linkHoverAnimationCss = 'transition-colors duration-300 ease-in-out';
 
-    const navigate = useNavigate();
-
-    const linkHoverAnimationCss = 'transition-colors duration-300 ease-in-out';
-
     return (
         <>
             <div className="flex max-h-20 min-h-4 bg-surface border border-border border-b-5 mb-1">
