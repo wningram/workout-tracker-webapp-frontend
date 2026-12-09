@@ -10,6 +10,7 @@
   --color-accent-border: var(--accent-border);
   --color-accent: var(--accent);
   --color-accent-bg: var(--accent-bg);
+  --color-surface: var(--bg-surface);
 }
 
 :root {
@@ -112,6 +113,11 @@
     }
   }
 
+  h3 {
+    @apply border-b-1 border-border;
+    @apply m-2 mt-4 pb-1;
+  }
+
   p {
     margin: 0;
   }
@@ -133,6 +139,22 @@
 
   button {
     @apply bg-purple-600 hover:bg-purple-700;
+  }
+
+  th {
+    @apply bg-linear-to-b from-surface from-49% via-bg via-50% to-surface to-100%;
+    @apply border-y-2;
+  }
+
+  td {
+    @apply border-y-1
+  }
+
+  th,
+  td {
+    @apply py-2 px-1;
+    @apply text-left align-middle;
+    @apply border-border;
   }
 
   .surface {

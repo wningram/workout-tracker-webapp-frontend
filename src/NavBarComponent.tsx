@@ -12,7 +12,7 @@ const NavBarComponent = () => {
 
     return (
         <>
-            <div className="flex max-h-20 h-10 min-h-8 bg-surface border border-border border-b-5 mb-5">
+            <div className="flex max-h-20 min-h-4 bg-surface border border-border border-b-5 mb-1">
                 <Link className={'min-w-12 mx-1 my-auto hover:text-accent ' + linkHoverAnimationCss} to='/'>Home</Link>
                 <Link className={"min-w-24 mx-1 my-auto hover:text-accent " + linkHoverAnimationCss} to='/create-plan'>Create Plan</Link>
                 <Link
