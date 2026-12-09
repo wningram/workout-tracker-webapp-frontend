@@ -2,65 +2,46 @@ import { SECONDS, MINUTES } from "./shared/utils";
 import type { Workout, WorkoutSession } from "./shared/models";
 import CurrentPlanWidgetComponent from "./widgets/CurrentPlanWidgetComponent";
 import TableComponent from "./shared/TableComponent";
+import api from "./shared/api";
+import { useEffect, useState } from "react";
 
 
 const HomePageComponent = () => {
-    const testWorkouts: Workout[] = [
-        {
-            workoutName: 'Ab Machine',
-            estimatedDuration: 5 * MINUTES,
-            reps: 25,
-            sets: 4,
-            restTime: 1 * MINUTES
-        },
-        {
-            workoutName: 'Push Ups',
-            estimatedDuration: 5 * MINUTES,
-            reps: 20,
-            sets: 3,
-            restTime: 1 * MINUTES
-        },
-        {
-            workoutName: 'Leg Press',
-            estimatedDuration: 5 * MINUTES,
-            reps: 20,
-            sets: 4,
-            restTime: 45 * SECONDS
-        },
-        {
-            workoutName: 'Hip Abductors',
-            estimatedDuration: 5 * MINUTES,
-            reps: 25,
-            sets: 3,
-            restTime: 30 * SECONDS
-        },
-    ];
+    const [todaysWorkouts, setTodaysWorkouts] = useState<Workout[] | null>(null);
+    const [workoutHistory, setWorkoutHistory] = useState<WorkoutSession[] | null>(null);
 
-    const testWorkoutSessions: WorkoutSession[] = [
-        {
-            fatigueLevel: 2,
-            location: {
-                coordinates: [13.4, 177.5],
-                name: "That One Gym"
-            },
-            sessionDate: new Date().toUTCString()
-        },
-        {
-            fatigueLevel: 2,
-            location: {
-                coordinates: [13.4, 177.5],
-                name: "That Other Gym"
-            },
-            sessionDate: new Date(Date.now() - 3 * MINUTES * 60 * 24).toUTCString()
-        },
-    ];
+    const loadTodaysWorkout = () => {
+        api.get<Workout[]>('/workout/today').then((resp) => {
+            setTodaysWorkouts(resp.data);
+        }, (reason) => {
+            alert(`Error loading todays plan: ${reason}`);
+        });
+    };
+
+    const loadWorkoutHistory = () => {
+        api.get<WorkoutSession[]>('/workout/history').then((resp) => {
+            setWorkoutHistory(resp.data);
+        }, (reason) => {
+            alert(`Error loading workout history: ${reason}`);
+        });
+    };
+
+    useEffect(() => {
+        loadTodaysWorkout();
+    }, []);
 
     return (
         <>
             <div className="flex flex-col">
                 <div>
                     <h3>Today's Workout</h3>
-                    <CurrentPlanWidgetComponent workouts={testWorkouts} />
+                    {
+                        todaysWorkouts !== null ? <CurrentPlanWidgetComponent workouts={todaysWorkouts} /> : (
+                            <div className="bg-yellow-200 py-4">
+                                <h4 className="text-error">Error Loading Workouts.</h4>
+                            </div>
+                        )
+                    }
                 </div>
                 <div className="flex lg:flex-row flex-col">
                     <div className="flex-1 mx-2">

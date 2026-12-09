@@ -16,7 +16,7 @@ const TableComponent = (props?: TableComponentProps) => {
                 <colgroup>
                     {
                         props?.columns.map((val) => {
-                            return <col className={val.widthCss} />
+                            return <col key={val.text} className={val.widthCss} />
                         })
                     }
                 </colgroup>
@@ -25,7 +25,7 @@ const TableComponent = (props?: TableComponentProps) => {
                         {
                             props ? (
                                 props.columns.map((val) => {
-                                    return <th scope="col">{val.text}</th>
+                                    return <th key={val.text} scope="col">{val.text}</th>
                                 })
                             ) : (
                                 <th scope='col'>Message</th>
@@ -36,12 +36,12 @@ const TableComponent = (props?: TableComponentProps) => {
                 <tbody>
                     {
                         props ? (
-                            props.rowData.map((row) => {
+                            props.rowData.map((row, ndx) => {
                                 return (
-                                    <tr className="transition-colors ease-in-out active:bg-accent hover:bg-accent-bg bg-surface cursor-pointer">
+                                    <tr key={ndx} className="transition-colors ease-in-out active:bg-accent hover:bg-accent-bg bg-surface cursor-pointer">
                                         {
-                                            row.map((col) => {
-                                                return <td>{col}</td>
+                                            row.map((col, ndx) => {
+                                                return <td key={ndx}>{col}</td>
                                             })
                                         }
                                     </tr>
