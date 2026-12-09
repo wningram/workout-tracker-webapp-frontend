@@ -7,6 +7,8 @@
   --color-text: var(--text);
   --color-border: var(--border);
   --color-surface: var(--bg-surface);
+  --color-accent-border: var(--accent-border);
+  --color-accent: var(--accent);
 }
 
 :root {
