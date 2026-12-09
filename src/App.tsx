@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 
 import './App.css';
-import WorkoutPlanComponent from './WorkoutPlanComponent';
+import CreateWorkoutPlanComponent from './CreateWorkoutPlanComponent';
 import HomePageComponent from './HomePageComponent';
 import NotFoundComponent from './NotFoundComponent';
 import NavBarComponent from './NavBarComponent'
@@ -17,7 +17,7 @@ function App() {
 
         <Routes>
           <Route path='/' element={<HomePageComponent />} />
-          <Route path='/create-plan' element={<WorkoutPlanComponent />} />
+          <Route path='/create-plan' element={<CreateWorkoutPlanComponent />} />
           <Route path='*' element={<NotFoundComponent />} />
         </Routes>
       </BrowserRouter >

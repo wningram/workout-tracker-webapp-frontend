@@ -9,7 +9,7 @@ import axios from 'axios';
 import api from './shared/api';
 import MessageBoxComponent from './shared/MessageBoxComponent';
 
-interface WorkoutPlanFormData {
+interface CreateWorkoutPlanFormData {
   planName: string;
   description: string;
   durationWeeks: number;
@@ -19,8 +19,8 @@ interface WorkoutPlanFormData {
   hoursPerWeek: number;
 }
 
-function WorkoutPlanComponent() {
-  const { register, handleSubmit, formState: { errors }, reset } = useForm<WorkoutPlanFormData>({
+function CreateWorkoutPlanComponent() {
+  const { register, handleSubmit, formState: { errors }, reset } = useForm<CreateWorkoutPlanFormData>({
     defaultValues: {
       planName: '',
       description: '',
@@ -39,7 +39,7 @@ function WorkoutPlanComponent() {
   const [completed, setCompleted] = useState<boolean>(false);
   const [isWorking, setIsWorking] = useState<boolean>(false);
 
-  const onSubmit: SubmitHandler<WorkoutPlanFormData> = (data) => {
+  const onSubmit: SubmitHandler<CreateWorkoutPlanFormData> = (data) => {
     console.log('Form submitted:', data);
     alert('Workout Plan Created:\n' + JSON.stringify(data, null, 2));
     setIsWorking(true);
@@ -264,4 +264,4 @@ function WorkoutPlanComponent() {
   );
 }
 
-export default WorkoutPlanComponent;
+export default CreateWorkoutPlanComponent;
