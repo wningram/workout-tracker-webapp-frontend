@@ -1,12 +1,11 @@
 import { useState } from 'react'
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
-import WorkoutPlanComponent from './WorkoutPlanComponent'
-import HomePageComponent from './HomePageComponent'
+import './App.css';
+import WorkoutPlanComponent from './WorkoutPlanComponent';
+import HomePageComponent from './HomePageComponent';
+import NotFoundComponent from './NotFoundComponent';
+import NavBarComponent from './NavBarComponent'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -14,11 +13,14 @@ function App() {
   return (
     <>
       <BrowserRouter>
+        <NavBarComponent />
+
         <Routes>
           <Route path='/' element={<HomePageComponent />} />
           <Route path='/create-plan' element={<WorkoutPlanComponent />} />
+          <Route path='*' element={<NotFoundComponent />} />
         </Routes>
-      </BrowserRouter>
+      </BrowserRouter >
       {/* <section id="center">
         <div className="hero">
           <img src={heroImg} className="base" width="170" height="179" alt="" />
