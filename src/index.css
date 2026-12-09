@@ -9,6 +9,7 @@
   --color-surface: var(--bg-surface);
   --color-accent-border: var(--accent-border);
   --color-accent: var(--accent);
+  --color-accent-bg: var(--accent-bg);
 }
 
 :root {
