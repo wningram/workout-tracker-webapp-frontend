@@ -4,6 +4,7 @@ import TableComponent from "./shared/TableComponent";
 import { MINUTES, SECONDS } from "./shared/utils";
 import api from "./shared/api";
 import ErrorBlockComponent from "./shared/ErrorBlockComponent";
+import WorkoutEditorWidgetComponent from "./widgets/WorkoutEditorWidgetComponent";
 
 
 const WorkoutSessionEditorComponent = () => {
@@ -66,6 +67,9 @@ const WorkoutSessionEditorComponent = () => {
                         <div>Stat 2</div>
                     </div>
                 </div>
+            </div>
+            <div>
+                <WorkoutEditorWidgetComponent />
             </div>
         </>
     )
