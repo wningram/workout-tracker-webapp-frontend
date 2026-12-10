@@ -1,6 +1,6 @@
 export interface ColumnDefinition {
     text: string;
-    widthCss: string;
+    widthCss?: string;
 }
 
 interface TableComponentProps {
@@ -16,7 +16,7 @@ const TableComponent = (props?: TableComponentProps) => {
                 <colgroup>
                     {
                         props?.columns.map((val) => {
-                            return <col key={val.text} className={val.widthCss} />
+                            return <col key={val.text} className={val.widthCss || 'w-auto'} />
                         })
                     }
                 </colgroup>

@@ -116,6 +116,7 @@
   }
 
   h3 {
+    @apply font-bold;
     @apply border-b-1 border-border;
     @apply m-2 mt-4 pb-1;
   }

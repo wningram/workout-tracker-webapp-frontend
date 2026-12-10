@@ -23,7 +23,7 @@ const NavBarComponent = () => {
                         bg-accent hover:bg-accent-border text-gray-800 active:bg-accent-bg active:text-gray-500
                         ${linkHoverAnimationCss} hover:cursor-pointer
                     `}
-                    to='/'> {/* TODO Change to workout plan page when impl*/}
+                    to='/workout-editor'> {/* TODO Change to workout plan page when impl*/}
 
                     Today
                 </Link>
